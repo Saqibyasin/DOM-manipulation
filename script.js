@@ -17,7 +17,7 @@ const resetCounterBtn = document.querySelector('#reset-counter');
 let ineractionCount = 0;
 function incrementCounter() {
     ineractionCount++;
-    counter.textContent = `Interactions: ${ineractionCount}`;
+    counter.textContent = `${ineractionCount}`;
 }
 
 navBtns.forEach(btn => {
@@ -37,3 +37,85 @@ navBtns.forEach(btn => {
     incrementCounter();
 
 })
+
+const themes = ['theme-purple', 'theme-green', 'theme-gold'];
+let currentThemeIndex = -1;
+
+changeThemeBtn.addEventListener('click',()=>{
+    if(currentThemeIndex >= 0) {
+        document.body.classList.remove(themes[currentThemeIndex]);
+    }
+    currentThemeIndex = (currentThemeIndex + 1) % themes.length;
+    document.body.classList.add(themes[currentThemeIndex]);
+    incrementCounter();
+})
+
+const titles = [
+  "Hi I'm <span>Kifayat</span> 👋",
+  "I Build Things for the <span>Web</span> 🌐",
+  "Frontend <span>Developer</span> ⚡",
+  "30 Day <span>Challenge</span> 🚀"
+];
+
+const subtitles = [
+  "Aspiring Frontend Developer from Srinagar",
+  "Currently on a 30 day GitHub challenge",
+  "Building something new every single day",
+  "HTML → CSS → JS → React → Job! 💪"
+];
+
+let currentText = 0;
+
+changeTextBtn.addEventListener('click',()=>{
+    currentText = (currentText + 1) % titles.length;
+    mainTitle.innerHTML = titles[currentText];
+    mainSubtitle.textContent = subtitles[currentText];
+    incrementCounter();
+})
+
+addSkillBtn.addEventListener('click', ()=>{
+    document.querySelector('#skills').classList.add('active');
+    document.querySelector('#about').classList.remove('active');
+     navBtns.forEach(function(b) { b.classList.remove('active'); });
+     document.querySelector('[data-section="skills"]').classList.add('active');
+     skillInput.focus();
+     incrementCounter();
+})
+
+function addNewSkill(){
+    const skillValue = skillInput.value.trim();
+    if(!skillValue){
+        alert('Please enter a skill');
+        return;
+    }
+    const skillTag = document.createElement('div');
+    skillTag.classList.add('skill-tag');
+    skillTag.textContent = skillValue;
+
+    skillTag.addEventListener('click',()=>{
+        skillTag.remove();
+        incrementCounter();
+    })
+    skillsList.appendChild(skillTag);
+    skillInput.value = '';
+    skillInput.focus();
+    incrementCounter();
+}
+addSkillBtnMain.addEventListener('click', addNewSkill);
+
+skillInput.addEventListener('keypress',(e)=>{
+    if(e.key === 'Enter'){
+        addNewSkill();
+    }
+    })
+
+clearSkillsBtn.addEventListener('click',()=>{
+    skillsList.innerHTML = ''; 
+    
+})
+
+resetCounterBtn.addEventListener('click',()=>{
+    ineractionCount = 0;
+    counter.textContent = `${ineractionCount}`;
+}
+)
