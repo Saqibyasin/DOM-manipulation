@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 11 — DOM Manipulation</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <nav>
+        <div class="logo">DOM Lab ⚡</div>
+        <div class="nav-buttons">
+            <button class="nav-btn active" data-section="about">About</button>
+            <button class="nav-btn" data-section="skills">Skills</button>
+            <button class="nav-btn" data-section="projects">Projects</button>
+        </div>
+    </nav>
+
+    <main>
+        <section id="about" class ="section active">
+            <h1 id="main-title">Hi I'm <span>Kifayat</span> 👋</h1>
+            <p id="main-subtitle">Aspiring Frontend Developer from Srinagar</p>
+            <div class="action-buttons">
+                <button id="change-theme">🎨 Change Theme</button>
+                <button id="change-text">✏️ Change Text</button>
+                <button id="add-skill">➕ Add Skill</button>
+            </div>
+
+        </section>
+
+        <section class="section" id="skills">
+            <h2>My <span>Skills</span></h2>
+            <div class="skills-list" id="skills-list">
+                <div class="skill-tag">HTML</div>
+                <div class="skill-tag">CSS</div>
+                <div class="skill-tag">JavaScript</div>
+                <div class="skill-tag">Git</div>
+            </div>
+            <div class="skill-input-area">
+                <input type="text" id="skill-input" placeholder="Add a new skill..." />
+                <button id="add-skill-btn">Add ➕</button>
+                <button id="clear-skills-btn">Clear All 🗑️</button>
+            </div>
+        </section>
+         <section id="projects" class="section">
+      <h2>My <span>Projects</span></h2>
+      <div id="projects-list" class="projects-list"></div>
+      <button id="load-projects">Load Projects 🚀</button>
+    </section>
+
+  </main>
+
+
+  <div class="counter-box">
+    <h3>Page Interactions</h3>
+    <div id="counter">0</div>
+    <button id="reset-counter">Reset</button>
+  </div>
+
+
+   <script src="script.js"></script>
+</body>
+
+</html>
