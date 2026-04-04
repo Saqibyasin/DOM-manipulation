@@ -114,6 +114,31 @@ clearSkillsBtn.addEventListener('click',()=>{
     
 })
 
+const projects = [
+  { title: "Personal Bio Page", desc: "Semantic HTML structure" },
+  { title: "CSS Styled Bio", desc: "Dark theme with gold accents" },
+  { title: "Flexbox Layout", desc: "Navbar and card layout" },
+  { title: "CSS Grid Gallery", desc: "Photo gallery and magazine" },
+  { title: "Responsive Design", desc: "Mobile friendly with hamburger" },
+  { title: "CSS Animations", desc: "Loader, shapes, staggered fadeIn" },
+  { title: "Portfolio Site", desc: "Live at saqibyasin.github.io" },
+];
+
+loadProjectsBtn.addEventListener('click',()=>{
+    projectsList.innerHTML = '';
+    projects.forEach((project,index)=>{
+        const card = document.createElement('div');
+        card.classList.add('project-card');
+        card.innerHTML =`
+            <h3>${project.title}</h3>
+            <p>${project.desc}</p>
+        `;
+        projectsList.appendChild(card);
+    });
+     loadProjectsBtn.textContent = "Reload Projects 🔄";
+  incrementCounter();
+})
+
 resetCounterBtn.addEventListener('click',()=>{
     ineractionCount = 0;
     counter.textContent = `${ineractionCount}`;
